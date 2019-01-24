@@ -340,7 +340,7 @@
 }
 ```
 
-### 0x06. 根据tag查询此tag绑定的version信息
+### 0x06. 根据tag查询此tag绑定的version信息，即app更新
 - 请求方式: GET
 - 接口地址: `/v1/tag/update`
 - 接口说明：通过本接口可以查询当前tag下绑定的version信息
@@ -356,10 +356,9 @@
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
   "data": {
-    "tag_key": "tag_key", //string tag的key
-    "tag_name": "tag_name", // string tag名称
-    "tag_description": "这是对tag的描述", // string tag描述
-    "create_time": "" // string tag创建时间
+    "version_key": "version_key",
+    "create_time": "create_time",
+    "version_description": "version_description"
   } // object 如果没有返回空对象
 }
 ```
@@ -403,7 +402,6 @@
   "data": {} // object 返回空对象
 }
 ```
-```
 ### 0x03. 查询某个app下所有version
 - 请求方式: GET
 - 接口地址: `/v1/version/list`
@@ -429,7 +427,6 @@
 }
 ```
 
-```
 ### 0x04. 查询某个version的信息
 - 请求方式: GET
 - 接口地址: `/v1/version`
@@ -453,7 +450,6 @@
 }
 ```
 
-```
 ### 0x05. 删除某个version
 - 请求方式: DELETE
 - 接口地址: `/v1/version`
