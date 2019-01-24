@@ -340,7 +340,7 @@
 }
 ```
 
-### 0x06. 根据tag查询此tag绑定的version信息，即app更新
+### 0x06. 根据tag查询此tag绑定的version信息，检查app是否需要更新
 - 请求方式: GET
 - 接口地址: `/v1/tag/update`
 - 接口说明：通过本接口可以查询当前tag下绑定的version信息
