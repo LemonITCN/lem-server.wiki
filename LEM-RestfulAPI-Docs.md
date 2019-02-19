@@ -371,7 +371,7 @@
 ```javascript
 {
   "app_key": "app_key", //string app的key
-  "package": file, //上传的file文件
+  "file": file, //上传的file文件
   "version_description": "" //(非必填)
 }
 ```
