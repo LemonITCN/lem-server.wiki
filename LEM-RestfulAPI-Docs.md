@@ -8,8 +8,8 @@
 - 请求参数: 
 ```javascript
 {
-  "space_name": "my-namespace", // string 命名空间名称
-  "space_description": "这是对命名空间的描述" // string 命名空间描述
+  "spaceName": "my-namespace", // string 命名空间名称
+  "spaceDescription": "这是对命名空间的描述" // string 命名空间描述
 }
 ```
 - 响应结果(success):
@@ -17,7 +17,9 @@
 {
   "success": true, // bool 创建成功返回true，失败返回false
   "code": "", // string 若创建成功返回空字符串，否则返回具体的错误码
-  "data": {} // object本接口无需特殊的返回值，始终返回空对象
+  "data": {
+    创建的namspace信息
+  } 
 }
 ```
 
@@ -39,10 +41,10 @@
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": [
     {
-      "space_key": "space_key", //string 命名空间的key
-      "space_name": "my-namespace", // string 命名空间名称
-      "space_description": "这是对命名空间的描述", // string 命名空间描述（非必填）
-      "create_time": "" //创建时间
+      "spaceKey": "space_key", //string 命名空间的key
+      "spaceName": "my-namespace", // string 命名空间名称
+      "spaceDescription": "这是对命名空间的描述", // string 命名空间描述（非必填）
+      "createTime": "" //创建时间
     }
   ] // array 如果没有查询到就是空数组
 }
@@ -55,7 +57,7 @@
 - 请求参数: 
 ```javascript
 {
-  "space_key": "space_key", //string 命名空间的key 
+  "spaceKey": "space_key", //string 命名空间的key 
 }
 ```
 - 响应结果(success):
@@ -64,10 +66,10 @@
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": {
-    "space_key": "space_key", //string 命名空间的key
-    "space_name": "my-namespace", // string 命名空间名称
-    "space_description": "这是对命名空间的描述", // string 命名空间描述（非必填）
-    "create_time": "" //创建时间
+    "spaceKey": "space_key", //string 命名空间的key
+    "spaceName": "my-namespace", // string 命名空间名称
+    "spaceDescription": "这是对命名空间的描述", // string 命名空间描述（非必填）
+    "createTime": "" //创建时间
   } //object 如果没有则为空对象
 }
 ```
@@ -79,9 +81,9 @@
 - 请求参数: 
 ```javascript
 {
-  "space_key": "", //string 命名空间的key
-  "space_name": "my-namespace", // string 命名空间名称
-  "space_description": "这是对命名空间的描述" // string 命名空间描述（非必填）
+  "spaceKey": "", //string 命名空间的key
+  "spaceName": "my-namespace", // string 命名空间名称
+  "spaceDescription": "这是对命名空间的描述" // string 命名空间描述（非必填）
 }
 ```
 - 响应结果(success):
@@ -100,7 +102,7 @@
 - 请求参数: 
 ```javascript
 {
-  "space_key": "" //string 命名空间的key
+  "spaceKey": "" //string 命名空间的key
 }
 ```
 - 响应结果(success):
@@ -118,11 +120,13 @@
 - 接口说明：通过本接口可以在一个命名空间中创建一个app
 - 请求参数: 
 ```javascript
+**formdata格式**
 {
-  "space_key": "space_key", // string 在哪个命名空间下创建
-  "platform": "ios/android", // string 平台（ios/android）
-  "app_name": "my-appname", // string 命名app名称（同平台下appname需要唯一，不同平台appname可以重复）
-  "app_description": "这是对app的描述" // string app描述（非必填）
+	"appName":"test123", // string 命名app名称（同平台下appname需要唯一，不同平台appname可以重复）
+	"platform":"ios",// string 平台（ios/android）
+	"spaceKey":"108c0ea6-e511-438e-bde2-a290bb351edd",// string 在哪个命名空间下创建
+	"appDescription":"aaaaaaa"// string app描述（非必填）
+  "appIcon":file //app图标
 }
 ```
 - 响应结果(success):
@@ -130,7 +134,9 @@
 {
   "success": true, // bool 创建成功返回true，失败返回false
   "code": "", // string 若创建成功返回空字符串，否则返回具体的错误码
-  "data": {} // object本接口无需特殊的返回值，始终返回空对象
+  "data": {
+    app信息
+  } 
 }
 ```
 
@@ -141,7 +147,7 @@
 - 请求参数: 
 ```javascript
 {
-  "space_key": "space_key", // string 命名空间的key
+  "spaceKey": "space_key", // string 命名空间的key
   "page": 1, //number 分页
   "limit": 10 //number 每页数量
 }
@@ -153,11 +159,11 @@
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": [
     {
-      "app_key": "app_key", //string app的key
-      "app_name": "my_app_name", // string app名称
+      "appKey": "app_key", //string app的key
+      "appName": "my_app_name", // string app名称
       "platform": "ios/android", // string 平台（ios/android）
-      "app_description": "这是对app的描述", // string app描述
-      "create_time": "" // string app创建时间
+      "appDescription": "这是对app的描述", // string app描述
+      "createTime": "" // string app创建时间
     }
   ] // array 如果没有查询到就是空数组
 }
@@ -179,11 +185,11 @@
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": {
-    "app_key": "app_key", //string app的key
-    "app_name": "my_app_name", // string app名称
+    "appKey": "app_key", //string app的key
+    "appName": "my_app_name", // string app名称
     "platform": "ios/android", // string 平台（ios/android）
-    "app_description": "这是对app的描述", // string app描述
-    "create_time": "" // string app创建时间
+    "appDescription": "这是对app的描述", // string app描述
+    "createTime": "" // string app创建时间
   } // object 如果没有查询到就是空对象
 }
 ```
@@ -195,9 +201,9 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", // string app的key
-  "app_name": "my-appname", // string 命名app名称（同平台下appname需要唯一，不同平台appname可以重复）
-  "app_description": "这是对app的描述" // string app描述（非必填）
+  "appKey": "app_key", // string app的key
+  "appName": "my-appname", // string 命名app名称（同平台下appname需要唯一，不同平台appname可以重复）
+  "appDescription": "这是对app的描述" // string app描述（非必填）
 }
 ```
 - 响应结果(success):
@@ -216,7 +222,7 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", // string app的key
+  "appKey": "app_key", // string app的key
 }
 ```
 - 响应结果(success):
@@ -235,9 +241,9 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", //string 在哪个app下创建
-  "tag_name": "my-tagname", // string tag名称（同app下不可重复）
-  "tag_description": "这是对tag的描述" // string tag描述（非必填）
+  "appKey": "app_key", //string 在哪个app下创建
+  "tagName": "my-tagname", // string tag名称（同app下不可重复）
+  "tagDescription": "这是对tag的描述" // string tag描述（非必填）
 }
 ```
 - 响应结果(success):
@@ -245,7 +251,9 @@
 {
   "success": true, // bool 创建成功返回true，失败返回false
   "code": "", // string 若创建成功返回空字符串，否则返回具体的错误码
-  "data": {} // object本接口无需特殊的返回值，始终返回空对象
+  "data": {
+    tag信息
+  }
 }
 ```
 
@@ -256,7 +264,7 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", //string 要查询的app的key
+  "appKey": "app_key", //string 要查询的app的key
   "page": 1, //number 分页
   "limit": 10 //number 每页数量
 }
@@ -268,10 +276,10 @@
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": [
     {
-      "tag_key": "tag_key", //string tag的key
-      "tag_name": "tag_name", // string tag名称
-      "tag_description": "这是对tag的描述", // string tag描述
-      "create_time": "" // string tag创建时间
+      "tagKey": "tag_key", //string tag的key
+      "tagName": "tag_name", // string tag名称
+      "tagDescription": "这是对tag的描述", // string tag描述
+      "createTime": "" // string tag创建时间
     }
   ] // array 如果没有查询到就是空数组
 }
@@ -283,7 +291,7 @@
 - 请求参数: 
 ```javascript
 {
-  "tag_key": "tag_key", //string 要查询的tag的key
+  "tagKey": "tag_key", //string 要查询的tag的key
 }
 ```
 - 响应结果(success):
@@ -292,10 +300,10 @@
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若查询成功返回空字符串，否则返回具体的错误码
   "data": {
-    "tag_key": "tag_key", //string tag的key
-    "tag_name": "tag_name", // string tag名称
-    "tag_description": "这是对tag的描述", // string tag描述
-    "create_time": "" // string tag创建时间
+    "tagKey": "tag_key", //string tag的key
+    "tagName": "tag_name", // string tag名称
+    "tagDescription": "这是对tag的描述", // string tag描述
+    "createTime": "" // string tag创建时间
   } // object 如果没有查询到就是空对象
 }
 ```
@@ -307,9 +315,9 @@
 - 请求参数: 
 ```javascript
 {
-  "tag_key": "tag_key", //string tag的key
-  "tag_name": "tag_name", // string tag名称
-  "tag_description": "这是对tag的描述", // string tag描述
+  "tagKey": "tag_key", //string tag的key
+  "tagName": "tag_name", // string tag名称
+  "tagDescription": "这是对tag的描述", // string tag描述
 }
 ```
 - 响应结果(success):
@@ -328,7 +336,7 @@
 - 请求参数: 
 ```javascript
 {
-  "tag_key": "tag_key", //string tag的key
+  "tagKey": "tag_key", //string tag的key
 }
 ```
 - 响应结果(success):
@@ -340,28 +348,6 @@
 }
 ```
 
-### 0x06. 根据tag查询此tag绑定的version信息，检查app是否需要更新
-- 请求方式: GET
-- 接口地址: `/v1/tag/update`
-- 接口说明：通过本接口可以查询当前tag下绑定的version信息
-- 请求参数: 
-```javascript
-{
-  "tag_key": "tag_key", //string tag的key
-}
-```
-- 响应结果(success):
-```javascript
-{
-  "success": true, // bool 成功返回true，失败返回false
-  "code": "", // string 若成功返回空字符串，否则返回具体的错误码
-  "data": {
-    "version_key": "version_key",
-    "create_time": "create_time",
-    "version_description": "version_description"
-  } // object 如果没有返回空对象
-}
-```
 ## Version
 ### 0x01. 上传app version
 - 请求方式: PUT
@@ -370,9 +356,10 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", //string app的key
-  "file": file, //上传的file文件
-  "version_description": "" //(非必填)
+  "appKey": "app_key", //string app的key
+  "file": file, //上传的app安装包(非必填)
+  "versionIcon": file, //上传的app图标(非必填)
+  "versionDescription": "" //(非必填)
 }
 ```
 - 响应结果(success):
@@ -380,7 +367,9 @@
 {
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
-  "data": {} // object 返回空对象
+  "data": {
+    version信息
+  } 
 }
 ```
 ### 0x02. 修改version 信息
@@ -390,8 +379,10 @@
 - 请求参数: 
 ```javascript
 {
-  "version_key": "version_key", //string version的key
-  "version_description": "" //(非必填)
+  "versionKey": "version_key", //string version的key
+  "file": file, //上传的app安装包(非必填)
+  "versionIcon": file, //上传的app图标(非必填)
+  "versionDescription": "" //(非必填)
 }
 ```
 - 响应结果(success):
@@ -399,7 +390,9 @@
 {
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
-  "data": {} // object 返回空对象
+  "data": {
+    version信息
+  }
 }
 ```
 ### 0x03. 查询某个app下所有version
@@ -409,7 +402,7 @@
 - 请求参数: 
 ```javascript
 {
-  "app_key": "app_key", //string app的key
+  "appKey": "app_key", //string app的key
 }
 ```
 - 响应结果(success):
@@ -419,9 +412,9 @@
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
   "data": [
     {
-      "version_key": "version_key",
-      "create_time": "create_time",
-      "version_description": "version_description"
+      "versionKey": "version_key",
+      "createTime": "create_time",
+      "versionDescription": "version_description"
     }
   ] // array 如果没有返回空
 }
@@ -434,7 +427,7 @@
 - 请求参数: 
 ```javascript
 {
-  "version_key": "version_key", //string version的key
+  "versionKey": "version_key", //string version的key
 }
 ```
 - 响应结果(success):
@@ -443,10 +436,8 @@
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
   "data": {
-    "version_key": "version_key",
-    "create_time": "create_time",
-    "version_description": "version_description"
-  } // object 如果没有返回空
+    version信息
+  }
 }
 ```
 
@@ -457,7 +448,7 @@
 - 请求参数: 
 ```javascript
 {
-  "version_key": "version_key", //string version的key
+  "versionKey": "version_key", //string version的key
 }
 ```
 - 响应结果(success):
@@ -469,6 +460,38 @@
 }
 ```
 
+
+### 0x06. 下载某个version的安装包
+- 请求方式: GET
+- 接口地址: `/v1/version/download`
+- 接口说明：通过本接口可以下载version对应的版本
+- 请求参数: 
+```javascript
+{
+  "versionKey": "version_key", //string version的key
+}
+```
+- 响应结果(success):
+```javascript
+android：下载对应的文件
+ios：下载plist文件
+```
+
+### 0x06. 下载某个version的图标
+- 请求方式: GET
+- 接口地址: `/v1/version/icon`
+- 接口说明：通过本接口可以下载version对应的图标，如果version没有上传图标则返回app图标，如果app也没有图标则返回error：资源不存在
+- 请求参数: 
+```javascript
+{
+  "versionKey": "version_key", //string version的key
+}
+```
+- 响应结果(success):
+```
+图片
+```
+
 ## Publish
 ### 0x01. 关联app下的tag和version
 - 请求方式: POST
@@ -477,8 +500,8 @@
 - 请求参数: 
 ```javascript
 {
-  "tag_key": "tag_key", //string tag的key
-  "version_key": "version_key", //string version的key，为空字符串则是解除tag下的关联
+  "tagKey": "tag_key", //string tag的key
+  "versionKey": "version_key", //string version的key，为空字符串则是解除tag下的关联
 }
 ```
 - 响应结果(success):
@@ -486,6 +509,28 @@
 {
   "success": true, // bool 成功返回true，失败返回false
   "code": "", // string 若成功返回空字符串，否则返回具体的错误码
-  "data": {} // object 返回空对象
+  "data": {
+    publish信息
+  }
+}
+
+```
+### 0x02. 根据tagKey查询此tag绑定的version信息，检查app是否需要更新
+- 请求方式: GET
+- 接口地址: `/v1/publish`
+- 接口说明：根据tag查询此tag绑定的version信息，检查app是否需要更新
+- 请求参数: 
+```javascript
+{
+  "tagKey": "tag_key", //string tag的key
 }
 ```
+- 响应结果(success):
+```javascript
+{
+  "success": true, // bool 成功返回true，失败返回false
+  "code": "", // string 若成功返回空字符串，否则返回具体的错误码
+  "data": {
+    versionKey:versionKey
+  }
+}
